@@ -5,7 +5,7 @@
    = page | text              a short line in the writer's own words, shown as a marked quote
    Everything else is our own wording. Do not paste the novel's text here. */
 window.STORY = {
-title: 'লালসালু: পর্ব ১', by: 'সৈয়দ ওয়ালীউল্লাহ্', key: 'lalsalu-1', cover: 'salucover', credits: true, nameLeft: true, retold: true, book: 'সহপাঠ', home: 'All parts',
+title: 'লালসালু: পর্ব ১', by: 'সৈয়দ ওয়ালীউল্লাহ্', key: 'lalsalu-1', cover: 'salucover', credits: true, nameLeft: true, retold: true, book: 'সহপাঠ', home: 'All parts', next: '../2/',
 names: {majid:'মজিদ', moulvi:'মৌলবি', shikari:'শিকারি', jatri:'ট্রেনের যাত্রী', taher:'তাহের', kader:'কাদের', khalek:'খালেক ব্যাপারী', rahima:'রহিমা', dudu:'দুদু মিঞা', chhele:'দুদু মিঞার ছেলে', lok:'গ্রামের লোক', chhatro:'মক্তবের ছেলেরা'},
 as: {lok:['rehan','kalu','chashi'], chhatro:['talib','talib2']},
 sfx: {rail:'train', bon:'night', bil:'water', sorok:'swan', kobor:'night', jhor:'crash', raat:'night', dhankata:'band',

@@ -1,7 +1,7 @@
 /* লালসালু, part 2 (NCTB সহপাঠ pp. 82-93): story content only. The format and the marks are explained at the top of ../1/story.js.
    This novel is RETOLD because the original is still in copyright. Do not paste the novel's text here. */
 window.STORY = {
-title: 'লালসালু: পর্ব ২', by: 'সৈয়দ ওয়ালীউল্লাহ্', key: 'lalsalu-2', cover: 'salucover', credits: true, nameLeft: true, retold: true, book: 'সহপাঠ', home: 'All parts',
+title: 'লালসালু: পর্ব ২', by: 'সৈয়দ ওয়ালীউল্লাহ্', key: 'lalsalu-2', cover: 'salucover', credits: true, nameLeft: true, retold: true, book: 'সহপাঠ', home: 'All parts', next: '../3/',
 names: {majid:'মজিদ', rahima:'রহিমা', hasu:'হাসুনির মা', bap:'তাহেরের বাপ', buri:'বুড়ি মা', taher:'তাহের', kader:'কাদের', khalek:'খালেক ব্যাপারী', lok:'জমায়েতের লোক'},
 as: {lok:['kalu','chashi','rehan']},
 sfx: {arji:'night', dam:'night', jhor:'crash', gonjo:'water', maar:'thud',
