@@ -1,4 +1,7 @@
 /* Hind Siliguri draws the digit 1 like a tick, so digits come from Noto Sans Bengali (loaded with digits only) */
+/* pixel lettering for the few English words that ask for it: Press Start 2P, SIL Open Font License (pixel-font-license.txt) */
+@font-face{font-family:Pix;src:url(pixel.woff2) format('woff2');font-display:block}
+@font-face{font-family:Flex;src:url(flex.woff2) format('woff2');font-weight:100 1000;font-display:swap} /* Roboto Flex, for the goodbye screen (flex-font-license.txt) */
 :root{color-scheme:light;--k:#141414;--w:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#141414;overflow:hidden;overscroll-behavior:none}
@@ -19,7 +22,12 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 #bar{position:absolute;left:0;top:0;right:0;height:5px;background:#0003}#bar i{display:block;height:100%;width:0;background:#fff;border-bottom:2px solid var(--k);border-right:2px solid var(--k)}
 #place{position:absolute;left:12px;top:14px;background:var(--k);color:#fff;padding:4px 10px 2px;font-size:max(13px,min(3.6cqh,20px));pointer-events:none}
 #tools{z-index:2;position:absolute;right:14px;top:16px;display:flex;gap:14px}
-#tools button{background:#fff;border:0;box-shadow:var(--notch);padding:0 12px;min-height:38px;font-size:14px;font-weight:700}
+#tools button{background:#fff;border:0;box-shadow:var(--notch);padding:0;min-width:40px;height:40px;display:grid;place-items:center}
+#tools svg{width:24px;height:24px;display:block;fill:var(--k)}
+#tools #menu{padding:3px 12px 0;font:14px/1 Pix,monospace}#tools #menu:disabled{color:#888}
+#still{position:absolute;inset:0;z-index:2;background:#0006;display:grid;place-items:center}
+#still b{background:var(--k);color:#fff;box-shadow:var(--notch);padding:16px 20px 13px;font:400 24px/1 Pix,monospace}
+.paused *{animation-play-state:paused!important}
 #box{position:absolute;left:0;bottom:calc(2cqh + var(--B));width:fit-content;min-width:min(30cqw,260px);background:#fff;box-shadow:var(--frame);padding:3.4cqh 1.6cqw 1.2cqh;pointer-events:none}
 #tail{position:absolute;pointer-events:none}
 #wipe{position:absolute;inset:0;width:100%;height:100%;z-index:4}
@@ -33,7 +41,7 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 #note{font:500 max(14.5px,min(4.3cqh,2.15cqw,27px))/1.4 'Noto Sans Bengali','Hind Siliguri',sans-serif;color:#333;border-top:var(--b) dotted #888;margin-top:.5cqh;padding:.5cqh calc(var(--px)*11) 0 0}
 #note{display:block}#note:empty{display:none}#text:has(+#note:empty){padding-right:calc(var(--px)*11)}
 #mcq{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;font:500 max(15px,min(4.2cqh,26px))/1.45 'Noto Sans Bengali','Hind Siliguri',sans-serif;padding:18px 20px 0;border:var(--B) solid var(--k)}
-#mcq header{display:flex;gap:12px;align-items:center;font-size:.86em;font-weight:600;padding-right:300px;min-height:38px}
+#mcq header{display:flex;gap:12px;align-items:center;font-size:.86em;font-weight:600;padding-right:264px;min-height:40px}
 #mcq header b{background:var(--k);color:#fff;padding:1px 10px}
 #mcq .body{flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start;padding:8px 0;min-height:0;touch-action:pan-x pan-y}
 #mcq .stem{background:#ececec;border-left:5px solid var(--k);padding:6px 10px;margin:0 0 8px;font-size:.92em}
@@ -43,11 +51,13 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 #mcq .opt.ok{background:var(--k);color:#fff}#mcq .opt.no{text-decoration:line-through;color:#666;background:#ddd}
 #mcq .why{margin:0 0 6px;font-size:.94em}#mcq .why b{font-weight:700}#mcq .flag{border:2px dashed #777;padding:4px 10px;margin:6px 0;font-size:.88em}
 #mcq footer{display:flex;justify-content:space-between;border-top:3px solid var(--k);margin:0 -20px}
-#mcq footer button{flex:1;border:0;background:#fff;min-height:44px;font-weight:700}#mcq footer button+button{background:var(--k);color:#fff}
+#mcq footer button{flex:1;border:0;background:#fff;min-height:44px;font-weight:700}#mcq footer button{background:var(--k);color:#fff}
+#mcq .must{flex:1;margin:0;text-align:center;font-weight:600;line-height:44px;color:#444}#mcq .must.nudge{animation:nudge .3s steps(4)}@keyframes nudge{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #over{z-index:3;position:absolute;inset:0;overflow-y:auto;padding:16px 20px;background:#fff;border:var(--B) solid var(--k);touch-action:pan-x pan-y}
 #over h2{margin:4px 0 12px;font:700 24px/1.2 'Noto Sans Bengali','Hind Siliguri',sans-serif}
 #over .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:var(--b)}
 #over .list button{text-align:left;background:#fff;border:0;box-shadow:var(--notch);min-height:46px;padding:4px 12px;font-size:15px}
+#over .list button:disabled{color:#666;background:#eee;cursor:default}#over .list svg{width:18px;height:18px;fill:currentColor;vertical-align:-3px;margin-right:8px}
 #over .list .q{background:#ddd;font-weight:700}#over .list .now{background:var(--k);color:#fff}
 #over .close{position:absolute;right:16px;top:14px;border:0;box-shadow:var(--notch);background:var(--k);color:#fff;min-height:42px;padding:0 16px;font-weight:700}
 #over.title{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5cqh 0;overflow:hidden}
@@ -57,7 +67,7 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 #over.title button{background:#fff;color:var(--k);border:0;box-shadow:0 var(--n) #fff,0 var(--b) #fff,var(--n) 0 #fff,var(--b) 0 #fff;min-height:46px;padding:0 26px;font-weight:700;font-size:18px}
 #over.title .home{position:absolute;right:14px;top:16px;background:#fff;color:var(--k);box-shadow:var(--notch);padding:0 14px;font-size:14px;font-weight:700;line-height:38px;text-decoration:none}
 #over.title button+button{background:var(--k);color:#fff}
-@media(prefers-reduced-motion:reduce){#art.in,#more{animation:none}}
+@media(prefers-reduced-motion:reduce){#art.in,#more,#mcq .must.nudge{animation:none}}
 #over:not(.title) p{margin:0 0 12px;font:500 17px/1.5 'Noto Sans Bengali','Hind Siliguri',sans-serif;max-width:60ch}#over #url{-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
 #over .copy{border:0;box-shadow:var(--notch);background:#fff;min-height:44px;padding:0 20px;margin:var(--b);font-weight:700}
 
@@ -72,5 +82,28 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 /* retold stories: key words, lines quoted from the book, and the notice before the start */
 mark{background:#d9d9d9;color:inherit;font-weight:700;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #src{display:none}#box.orig #src{display:block;width:fit-content;background:var(--k);color:#fff;font:600 max(12px,min(3.3cqh,21px))/1.5 'Noto Sans Bengali','Hind Siliguri',sans-serif;padding:0 8px;margin:0 0 .6cqh}
+#who:not(:empty)~#src{margin-top:calc(var(--px)*4)!important}
 #box.orig #text{border-left:calc(var(--px)*3) solid var(--k);padding-left:calc(var(--px)*5);font-weight:700}
-#over .warn{display:block;max-width:62ch;margin:0 auto}#over .warn p{max-width:none}#over .warn button{border:0;box-shadow:var(--notch);background:var(--k);color:#fff;min-height:46px;padding:0 24px;margin:var(--b);font-weight:700;font-size:17px}
+#over .warn{display:block;max-width:min(92cqw,1100px);margin:0 auto}#over .warn p{max-width:none}#over .warn button{border:0;box-shadow:var(--notch);background:var(--k);color:#fff;min-height:46px;padding:0 24px;margin:var(--b);font-weight:700;font-size:17px}
+#over.red{background:repeating-linear-gradient(0deg,#0002 0 var(--b),#0000 0 var(--B)) padding-box,#b8101f;border-color:#fff;color:#fff;display:grid;align-items:center}
+#over.red .warn{position:relative;padding:6px 0}#over.red .warn h2{font:400 max(19px,min(5.6cqh,40px))/1.3 Pix,monospace;margin:0 0 .8em}
+#over.red .warn p{font:400 max(11px,min(3.3cqh,1.6cqw,22px))/1.75 Pix,monospace;margin:0 0 .9em}
+#over.red mark{background:#fff;color:#b8101f;font-weight:400;padding:.35em .4em .2em}
+#over.red .warn button{background:#fff;color:#b8101f;box-shadow:0 var(--n) #fff,0 var(--b) #fff,var(--n) 0 #fff,var(--b) 0 #fff;font:400 max(12px,min(3.6cqh,24px))/1 Pix,monospace}
+/* the ! sign, one background square per pixel */
+.sign{float:right;width:88px;height:80px;margin:0 0 6px 18px;background:#fff;clip-path:polygon(45% 0,55% 0,55% 10%,60% 10%,60% 20%,65% 20%,65% 30%,70% 30%,70% 40%,75% 40%,75% 50%,80% 50%,80% 60%,85% 60%,85% 70%,90% 70%,90% 80%,95% 80%,95% 90%,100% 90%,100% 100%,0 100%,0 90%,5% 90%,5% 80%,10% 80%,10% 70%,15% 70%,15% 60%,20% 60%,20% 50%,25% 50%,25% 40%,30% 40%,30% 30%,35% 30%,35% 20%,40% 20%,40% 10%,45% 10%);position:relative}
+.sign::after{content:'';position:absolute;left:45%;width:10%;top:30%;height:58%;background:linear-gradient(#b8101f 0 66%,#fff 66% 83%,#b8101f 83%)}
+
+/* goodbye screen: smooth Material You shapes */
+#outro{position:absolute;inset:0;z-index:5;overflow:hidden;font-family:Flex,Roboto,sans-serif;touch-action:manipulation}
+#outro .sheet,#outro .bye{position:absolute;inset:0}#outro .sheet{background:#A78BFA}
+#outro .bye{background:#7C3AED;display:grid;place-items:center}
+#outro .bye>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:3.2cqh}
+#outro b{font-weight:1000;font-size:min(19cqh,11cqw);line-height:1;letter-spacing:-.02em;color:#fff}#outro a+b{color:#E4D7FF}
+#outro a{display:block;background:#2E1A57;color:#E4D7FF;font-weight:700;font-size:min(9.5cqh,5.6cqw);line-height:1.9;padding:0 .75em;border-radius:99em;text-decoration:none;white-space:nowrap}
+#outro a:focus-visible{outline:3px solid #F0ABFC;outline-offset:4px}
+#outro i{position:absolute;aspect-ratio:1;animation:turn 60s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
+#outro .c12{height:125cqh;background:#A050F5;left:50%;top:50%;margin:-62.5cqh}#outro .c6{height:30cqh;background:#F0ABFC;right:7cqw;top:8cqh}#outro .c4{height:26cqh;background:#A78BFA;left:7cqw;bottom:8cqh;animation-direction:reverse}
+#outro.go b{animation:rise .75s cubic-bezier(.2,0,0,1) .35s backwards}#outro.go a+b{animation-delay:.45s}#outro.go a{animation:pill .6s cubic-bezier(.2,0,0,1) .6s backwards}
+@keyframes rise{from{opacity:0;transform:translateY(.6em)}}@keyframes pill{from{opacity:0;transform:scale(.7)}}
+@media(prefers-reduced-motion:reduce){#outro i{animation:none}}
