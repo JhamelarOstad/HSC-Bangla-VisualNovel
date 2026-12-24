@@ -20,9 +20,9 @@ const steps=[],scenes=[];
       if(S.verse)text=text.replace(/ \/ /g,'\n'); // poems keep their line breaks
       steps.push({sc,cast,prop,note,who,by,text,bn,src,marks});note='';}
   }}
-let at=0,ans={},timer=0,left=null,paused=false;
-try{const o=JSON.parse(localStorage[KEY]||'{}');at=Math.min(o.at|0,steps.length-1);ans=o.ans||{};for(const k in ans)if(k.startsWith('NCTB ')){ans[k.replace('NCTB','বোর্ড বই')]=ans[k];delete ans[k]}}catch{}
-const save=()=>{try{localStorage[KEY]=JSON.stringify({at,ans})}catch{}};
+let at=0,far=0,ans={},timer=0,left=null,paused=false;
+try{const o=JSON.parse(localStorage[KEY]||'{}');at=Math.min(o.at|0,steps.length-1);far=Math.max(at,o.far|0);ans=o.ans||{};for(const k in ans)if(k.startsWith('NCTB ')){ans[k.replace('NCTB','বোর্ড বই')]=ans[k];delete ans[k]}}catch{}
+const save=()=>{try{localStorage[KEY]=JSON.stringify({at,far,ans})}catch{}};
 const seg=self.Intl&&Intl.Segmenter?new Intl.Segmenter('bn',{granularity:'grapheme'}):null;
 const cut=t=>seg?[...seg.segment(t)].map(x=>x.segment):[...t];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -68,7 +68,7 @@ function noise(s,p){ // what a step sounds like, given the step before it
   if(s.q)return sfx('next');
   if(s.prop&&s.prop!==p.prop)return sfx(fx['*'+s.prop]||'pop');
   sfx(s.by&&s.by!==p.by&&fx['@'+s.by]||'next')}
-function show(typed,wait){const s=steps[at];save();
+function show(typed,wait){const s=steps[at];far=Math.max(far,at);save();
   document.querySelector('#bar i').style.width=(at+1)/steps.length*100+'%';
   $('place').textContent=s.sc.title+(s.sc.page?' | বোর্ড বই, পৃ. '+s.sc.page:'');$('mcq').hidden=!s.q;$('box').hidden=!!s.q;clearInterval(timer);timer=0;STAGE.talk(null);
   if(s.q){place();mcq(s)}else{
@@ -87,6 +87,8 @@ function wipe(swap,into,color='#141414'){if(calm)return swap();wiping=true;const
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const w=when(x,y),full=open?w>=k:w<k,half=w===(open?k-1:k);
       if(full)g.fillRect(x*4,y*4,4,4);else if(half)for(let i=0;i<8;i++)g.fillRect(x*4+(i%4),y*4+((i>>2)*2+(i%2)),1,1)}},60)}
 const open=()=>{const q=steps[at].q;return q&&ans[q.no]==null}; // an MCQ still waiting for its answer
+// how far the Scenes list may jump: up to the first unanswered MCQ, or the furthest screen already reached
+const limit=()=>{const i=steps.findIndex(s=>s.q&&ans[s.q.no]==null);return i<0?steps.length:Math.max(i,far)};
 const go=d=>{if(wiping||paused)return;if(d>0&&open()){const m=document.querySelector('#mcq .must');sfx('back');m.classList.remove('nudge');void m.offsetWidth;m.classList.add('nudge');return}if(timer&&d>0)return finish();const n=at+d;if(n<0){sfx('back');return title()}if(n>=steps.length){sfx('end');return end()}
   const p=steps[at],q=steps[n].q;if(!p.q!==!q)return wipe(()=>{at=n;show(d>0,true);if(q)sfx('quiz')},!!q);at=n;d>0?noise(steps[n],p):sfx('back');if(d>0&&p.sc!==steps[n].sc&&!calm){const c=$('art');c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}show(d>0)};
 function mcq(s){const q=s.q,L='কখগঘ',done=ans[q.no],B=$('mcq');
@@ -122,21 +124,23 @@ function outro(){const st=$('stage'),o=document.createElement('section');o.id='o
   if(calm)return;const R=Math.hypot(st.clientWidth,st.clientHeight)/2*1.25,grow=Array.from({length:13},(_,i)=>({clipPath:lobes(9,.075,R*i/12,i/12*.7)}));
   [['.sheet',0],['.bye',70]].forEach(([k,delay])=>o.querySelector(k).animate(grow,{duration:620,delay,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'}));o.classList.add('go')}
 function farewell(){$('outro')?.remove()}
-function menu(){if(wiping||paused)return;if(timer)finish();sfx('open');over(`<button class="close" data-a="x">Close</button><h2>Scenes</h2><div class="list">${scenes.map((s,i)=>{const now=at>=s.at&&(!scenes[i+1]||at<scenes[i+1].at);return`<button data-s="${s.at}" class="${s.quiz?'q':''} ${now?'now':''}">${esc(s.title)}${s.quiz?' ('+score(Q[s.quiz])+')':''}</button>`}).join('')}</div>`)}
+function menu(){if(wiping||paused)return;if(timer)finish();sfx('open');const max=limit(),shut=scenes.some(s=>s.at>max);over(`<button class="close" data-a="x">Close</button><h2>Scenes</h2>${shut?'<p>Answer the MCQs on the way to unlock the rest.</p>':''}<div class="list">${scenes.map((s,i)=>{const now=at>=s.at&&(!scenes[i+1]||at<scenes[i+1].at);const no=s.at>max;return`<button data-s="${s.at}" class="${s.quiz?'q':''} ${now?'now':''}" ${no?`disabled aria-label="${esc(s.title)}, locked"`:''}>${no?LOCK:''}${esc(s.title)}${s.quiz?' ('+score(Q[s.quiz])+')':''}</button>`}).join('')}</div>`)}
 const last=()=>{sfx('close');at=steps.length-1;shut();show()};
 $('over').onclick=e=>{const b=e.target.closest('button');if(wiping||paused)return;if(!b){if(ended)leftSide(e)?last():onward();return}if(b.dataset.a==='on')return onward();if(b.dataset.s&&steps[+b.dataset.s].q)return wipe(()=>{at=+b.dataset.s;shut();show();sfx('quiz')},true);const a=b.dataset.a;if(a==='copy'){sfx('tap');const done=t=>b.textContent=t;try{navigator.clipboard.writeText(LINK).then(()=>done('Copied'),()=>done('Copy it from above'))}catch{done('Copy it from above')}return}sfx(a==='x'?'close':b.dataset.s?'tap':'start');
   if(a==='new'&&S.retold)return warn();if(a==='ok')return wipe(()=>{at=0;shut();show(true,true)},false,RED);
-  if(b.dataset.s)at=+b.dataset.s;if(a==='new')at=0;if(a==='retry'){at=0;ans={}}
+  if(b.dataset.s)at=+b.dataset.s;if(a==='new')at=0;if(a==='retry'){at=far=0;ans={}}
   shut();show(a!=='x')};
 // the corner buttons: pixel icons, one character per pixel
 const ICON={
+  lock:['....####....','...######...','..##....##..','..##....##..','..##....##..','.##########.','.##########.','.####..####.','.####..####.','.##########.','.##########.','............'],
   full:['####....####','#..........#','#..........#','#..........#','............','............','............','............','#..........#','#..........#','#..........#','####....####'],
   exit:['...#....#...','...#....#...','...#....#...','####....####','............','............','............','............','####....####','...#....#...','...#....#...','...#....#...'],
   sound:['.....#......','....##....#.','...###..#..#','######...#.#','######...#.#','######...#.#','######...#.#','######...#.#','######...#.#','...###..#..#','....##....#.','.....#......'],
   mute:['.....#......','....##......','...###......','######.#...#','######.##.##','######..###.','######...#..','######..###.','######.##.##','...###.#...#','....##......','.....#......'],
   pause:['............','.###....###.','.###....###.','.###....###.','.###....###.','.###....###.','.###....###.','.###....###.','.###....###.','.###....###.','.###....###.','............'],
   play:['..##........','..####......','..######....','..########..','..#########.','..##########','..##########','..#########.','..########..','..######....','..####......','..##........']};
-const icon=(b,k,name)=>{b.innerHTML='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="'+ICON[k].map((r,y)=>[...r].map((c,x)=>c==='#'?`M${x} ${y}h1v1h-1z`:'').join('')).join('')+'"/></svg>';b.setAttribute('aria-label',b.title=name)};
+const draw=k=>'<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="'+ICON[k].map((r,y)=>[...r].map((c,x)=>c==='#'?`M${x} ${y}h1v1h-1z`:'').join('')).join('')+'"/></svg>',LOCK=draw('lock');
+const icon=(b,k,name)=>{b.innerHTML=draw(k);b.setAttribute('aria-label',b.title=name)};
 if(!$('hold')){const b=document.createElement('button');b.id='hold';$('menu').before(b)}
 const still=document.createElement('div');still.id='still';still.hidden=true;still.innerHTML='<b>Paused</b>';$('tools').before(still);
 function hold(){if(wiping)return;if(!paused)sfx('tap');paused=!paused;STAGE.pause(paused);SFX.hold(paused);if(!paused)sfx('tap');still.hidden=!paused;$('stage').classList.toggle('paused',paused);$('menu').disabled=paused;icon($('hold'),paused?'play':'pause',paused?'Play':'Pause')}

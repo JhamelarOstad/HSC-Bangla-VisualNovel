@@ -57,6 +57,7 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 #over h2{margin:4px 0 12px;font:700 24px/1.2 'Noto Sans Bengali','Hind Siliguri',sans-serif}
 #over .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:var(--b)}
 #over .list button{text-align:left;background:#fff;border:0;box-shadow:var(--notch);min-height:46px;padding:4px 12px;font-size:15px}
+#over .list button:disabled{color:#666;background:#eee;cursor:default}#over .list svg{width:18px;height:18px;fill:currentColor;vertical-align:-3px;margin-right:8px}
 #over .list .q{background:#ddd;font-weight:700}#over .list .now{background:var(--k);color:#fff}
 #over .close{position:absolute;right:16px;top:14px;border:0;box-shadow:var(--notch);background:var(--k);color:#fff;min-height:42px;padding:0 16px;font-weight:700}
 #over.title{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5cqh 0;overflow:hidden}
