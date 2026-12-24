@@ -20,7 +20,7 @@ Free visual novels of HSC Bangla stories, with simple Bangla explanations and bo
 1. Copy `oporichita/` to a new folder. The folder name becomes the story's address, so don't change it after sharing the link.
 2. Replace `story.js`, `quiz.js` and `cover.png`, give the story its own `key` in `story.js`, and change the title, description and links at the top of its `index.html`.
 3. Add new people and places to `player/art.js`, or to a file that loads after it (`art-village.js` has the village ones, `art-lanka.js` the epic ones, `art-dhaka.js` 1971 Dhaka, `art-santal.js` a Santal village, after `art-village.js`, `art-paris.js` 1880s Paris, `art-nabab.js` Nawabi Bengal, after `art-village.js`). In `story.js`, `credits: true` shows the credits on the start screen and `cover` picks its picture. For poems, `verse: true` turns " / " into a line break.
-4. Add the story to the list in the main `index.html`.
+4. Add the story to the list in the main `index.html`, at its place in book order.
 
 A long story can be split into parts, one folder each. In `story.js`, `next: '../2/'` makes the last screen lead to the next part, and `home: 'All parts'` names the button on the start screen. Without `next`, the story finishes with the goodbye screen.
 
