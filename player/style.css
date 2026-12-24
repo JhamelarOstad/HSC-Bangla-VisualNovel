@@ -60,3 +60,11 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){#art.in,#more{animation:none}}
 #over:not(.title) p{margin:0 0 12px;font:500 17px/1.5 'Noto Sans Bengali','Hind Siliguri',sans-serif;max-width:60ch}#over #url{-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
 #over .copy{border:0;box-shadow:var(--notch);background:#fff;min-height:44px;padding:0 20px;margin:var(--b);font-weight:700}
+
+/* start screen with credits: names bottom left, buttons bottom right */
+#over.cred{align-items:flex-end;padding-right:20px}#over.cred h1{align-self:center}
+#over.title.cred p{max-width:46cqw;text-align:right}
+#over.title .credits{display:block;position:absolute;left:12px;bottom:3cqh;text-align:left;color:#fff;background:#141414;padding:3px 8px;font:500 max(12.5px,min(3.7cqh,22px))/1.42 'Noto Sans Bengali','Hind Siliguri',sans-serif}
+#over.title .credits b{color:#d97757;font-weight:700}#over.title .credits small{font-size:.86em;color:#cfcfcf}
+#over.title.long h1{font-size:min(16cqh,7.4cqw);margin-top:max(24px,5cqh)}
+.verse{white-space:pre-line}

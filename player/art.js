@@ -173,5 +173,7 @@ const MOVE={cover:8,trainnight:8,trainday:8,dream:8,stnight:6,parlour:12,station
 window.ART={defs,SLOT,frames:n=>MOVE[n]||4,fast:n=>/train|cover/.test(n),
  bg(n,t){T=t;sw=[0,1,0,-1][t%4];return (BG[n]||BG.study)()},
  person,scale:id=>((LOOK[id]||{}).s||1)*1.06,drop:id=>(LOOK[id]||{}).dy||0,
- card:n=>r(-142,-122,284,244,W,9,K)+PROP[n](),has:n=>!!PROP[n]};
+ card:n=>r(-142,-122,284,244,W,9,K)+PROP[n](),has:n=>!!PROP[n],
+ // for art files that add to this one (see art-village.js): the tables and the drawing helpers
+ kit:{LOOK,BG,PROP,MOVE,BODY,HB,HF,SH,K,W,G1,G2,G3,G4,G5,p,r,c,e,g,rep,rnd,arms,stars,palm,banana,floor,people,get T(){return T},get sw(){return sw}}};
 })();
