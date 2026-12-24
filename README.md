@@ -8,6 +8,7 @@ Free visual novels of HSC Bangla stories, with simple Bangla explanations and bo
 - `player/`: the player, art and sounds that every story shares
 - `oporichita/`: অপরিচিতা (`story.js` is the text and scenes, `quiz.js` is the MCQs)
 - `masi-pisi/`: মাসি-পিসি
+- `bilasi/`: বিলাসী
 
 ## Adding a story
 1. Copy `oporichita/` to a new folder. The folder name becomes the story's address, so don't change it after sharing the link.
