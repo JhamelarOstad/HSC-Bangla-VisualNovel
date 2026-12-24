@@ -1,6 +1,6 @@
 /* Reusable visual novel player. Needs window.STORY, window.QUIZ, window.STAGE (stage.js) and window.SFX (sound.js). */
 {
-const $=i=>document.getElementById(i),S=window.STORY,Q=window.QUIZ,KEY='vn-'+S.key,LINK=location.origin+location.pathname;
+const $=i=>document.getElementById(i),S=window.STORY,Q=window.QUIZ,KEY='vn-'+S.key,COVER=S.cover||'cover',LINK=location.origin+location.pathname;
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const steps=[],scenes=[];
 { let sc={},cast=[],prop='',note='';
@@ -12,7 +12,7 @@ const steps=[],scenes=[];
     else if(c==='>')note=rest;
     else if(c==='?'){scenes.push({title:'MCQ break',at:steps.length,quiz:rest});Q[rest].forEach((q,i)=>steps.push({sc,q,i,n:Q[rest].length,set:rest}));}
     else{ let who='',by='',text=l,bn=false; const m=l.match(/^(\w+):\s*(.+)$/);
-      if(c==='~'){who=S.names[by='anupam'];text='“'+rest+'”';bn=true}
+      if(c==='~'){who=S.names[by=S.me||'anupam'];text='“'+rest+'”';bn=true}
       else if(m&&S.names[m[1]]){who=S.names[by=m[1]];text='“'+m[2]+'”';bn=true}
       steps.push({sc,cast,prop,note,who,by,text,bn});note='';}
   }}
@@ -91,8 +91,10 @@ $('mcq').onclick=e=>{const b=e.target.closest('button');if(!b||wiping)return;con
 const all=Object.values(Q).flat(),score=l=>`${l.filter(q=>ans[q.no]===q.a).length}/${l.length}`;
 function over(html,cls){clearInterval(timer);timer=0;STAGE.talk(null);const o=$('over');o.className=cls||'';o.innerHTML=html;o.hidden=false;$('tools').hidden=cls==='title';if(cls==='title'){$('box').hidden=$('mcq').hidden=$('tail').hidden=true;$('place').textContent=S.by}}
 function shut(){$('over').hidden=true;$('tools').hidden=false}
-function title(){const n=steps[at];if(!n.q)STAGE.preload(n.sc.bg,n.cast,n.prop);STAGE.set('cover',[],'');over(`<a class="home" href="../">All stories</a><h1>${S.title}</h1><p>Tap the right side for next, the left side for back.</p><div>${at?'<button data-a="go">Continue</button><button data-a="new">Start over</button>':'<button data-a="new">Start</button>'}</div>`,'title')}
-function end(){STAGE.set('cover',[],'');over(`<h1>সমাপ্ত</h1><p>MCQ score: ${score(all)}</p><div><button data-a="last">Back</button><button data-a="retry">Clear answers and restart</button></div>`,'title')}
+// who made it, for stories with credits: true
+const CREDITS=`<div class="credits">Directed by: Zamee<br><b>Built with Claude Opus 5.6</b><br>Beta tested by:<br>Zaima Khanam Warda, Radon'26<br>Fabliha Tasnim, Markup'26<br>Rehnuma Tarannum Prova, Nexus'26<br><small>Text: NCTB Bangla book, ${S.book||'সাহিত্যপাঠ'}</small></div>`;
+function title(){const n=steps[at];if(!n.q)STAGE.preload(n.sc.bg,n.cast,n.prop);STAGE.set(COVER,[],'');over(`<a class="home" href="../">All stories</a><h1>${S.title}</h1><p>Tap the right side for next, the left side for back.</p><div>${at?'<button data-a="go">Continue</button><button data-a="new">Start over</button>':'<button data-a="new">Start</button>'}</div>${S.credits?CREDITS:''}`,'title');$('over').classList.toggle('cred',!!S.credits);$('over').classList.toggle('long',S.title.length>12)}
+function end(){STAGE.set(COVER,[],'');over(`<h1>সমাপ্ত</h1><p>MCQ score: ${score(all)}</p><div><button data-a="last">Back</button><button data-a="retry">Clear answers and restart</button></div>`,'title')}
 function menu(){if(wiping)return;if(timer)finish();sfx('open');over(`<button class="close" data-a="x">Close</button><h2>Scenes</h2><div class="list">${scenes.map((s,i)=>{const now=at>=s.at&&(!scenes[i+1]||at<scenes[i+1].at);return`<button data-s="${s.at}" class="${s.quiz?'q':''} ${now?'now':''}">${esc(s.title)}${s.quiz?' ('+score(Q[s.quiz])+')':''}</button>`}).join('')}</div>`)}
 $('over').onclick=e=>{const b=e.target.closest('button');if(!b||wiping)return;if(b.dataset.s&&steps[+b.dataset.s].q)return wipe(()=>{at=+b.dataset.s;shut();show();sfx('quiz')},true);const a=b.dataset.a;if(a==='copy'){sfx('tap');const done=t=>b.textContent=t;try{navigator.clipboard.writeText(LINK).then(()=>done('Copied'),()=>done('Copy it from above'))}catch{done('Copy it from above')}return}sfx(a==='x'||a==='last'?'close':b.dataset.s?'tap':'start');
   if(b.dataset.s)at=+b.dataset.s;if(a==='new')at=0;if(a==='retry'){at=0;ans={}}if(a==='last')at=steps.length-1;

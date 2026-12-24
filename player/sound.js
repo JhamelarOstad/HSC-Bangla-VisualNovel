@@ -16,7 +16,9 @@ const FX={
   scene:()=>hiss(0,.18,.06,900), pop:()=>n(440,0,.07,.09,'triangle',760), ting:()=>{n(1568,0,.3,.09,'triangle');n(2093,.06,.35,.06,'triangle')},
   train:()=>[0,.16,.5,.66,1,1.16].forEach((t,i)=>hiss(t,.1,i%2?.09:.15,420)), whistle:()=>{n(740,0,.5,.06,'triangle',760);n(932,0,.5,.05,'triangle',950)},
   band:()=>tune([523,523,784,784,880,880,784],.12,.09), crash:()=>{hiss(0,.35,.22,1800);[1900,1500,2200,1200].forEach((f,i)=>n(f,.05+i*.07,.09,.05,'triangle'))},
-  rip:()=>{hiss(0,.09,.16,2200);hiss(.1,.14,.18,1600)}, snake:()=>hiss(0,.5,.14,2300), swan:()=>tune([784,988,1175],.12,.07,'triangle'), thud:()=>n(140,0,.16,.22,'triangle',60), voice:()=>tune([880,1175,988,1319],.13,.07,'triangle')};
+  rip:()=>{hiss(0,.09,.16,2200);hiss(.1,.14,.18,1600)}, snake:()=>hiss(0,.5,.14,2300), swan:()=>tune([784,988,1175],.12,.07,'triangle'), thud:()=>n(140,0,.16,.22,'triangle',60), voice:()=>tune([880,1175,988,1319],.13,.07,'triangle'),
+  water:()=>[0,.22,.4].forEach((t,i)=>{hiss(t,.2,.07,700-i*120);n(300-i*40,t,.12,.05,'triangle',420)}), night:()=>[0,.12,.24,.6,.72,.84].forEach(t=>n(2050,t,.05,.03,'triangle')),
+  wings:()=>[0,.13,.26,.39].forEach(t=>hiss(t,.09,.12,700)), fire:()=>[0,.07,.18,.24,.37,.45].forEach((t,i)=>hiss(t,.05,.1+i%2*.05,1700)), shout:()=>tune([392,523,392,587],.11,.1,'triangle')};
 addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);
 window.SFX={play(k){if(on&&ac&&FX[k])try{FX[k]()}catch{}},toggle(){on=!on;try{localStorage['vn-sound']=on?'on':'off'}catch{}wake();if(on)this.play('tap');return on},get on(){return on},names:Object.keys(FX)};
 }
