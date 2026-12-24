@@ -14,6 +14,7 @@ const steps=[],scenes=[];
     else{ let who='',by='',text=l,bn=false; const m=l.match(/^(\w+):\s*(.+)$/);
       if(c==='~'){who=S.names[by=S.me||'anupam'];text='“'+rest+'”';bn=true}
       else if(m&&S.names[m[1]]){who=S.names[by=m[1]];text='“'+m[2]+'”';bn=true}
+      if(S.verse)text=text.replace(/ \/ /g,'\n'); // poems keep their line breaks
       steps.push({sc,cast,prop,note,who,by,text,bn});note='';}
   }}
 let at=0,ans={},timer=0,left=null;
@@ -42,7 +43,7 @@ function place(){const s=steps[at],box=$('box'),tail=$('tail'),st=$('stage');if(
     tail.style.left=left-px*12+'px';tail.style.top=box.offsetTop+box.offsetHeight/2-px*6+'px';return}
   let x=Math.max(left+px*10,Math.min(left+w-px*10,t.at));
   // the name sits at whichever end leaves room for the pointer
-  const L=left+tag,Rt=left+w-tag,atLeft=x>=L||(x>Rt&&L-x<x-Rt);x=atLeft?Math.max(x,L):Math.min(x,Rt);
+  const L=left+tag,Rt=left+w-tag,atLeft=x>=L||(x>Rt&&L-x<x-Rt)||(!!S.credits&&L-x<px*40&&t.at<W/2);x=atLeft?Math.max(x,L):Math.min(x,Rt);
   if(!atLeft){who.style.left='auto';who.style.right=px*4+'px'}
   const lean=Math.max(-1,Math.min(1,(t.at-x)/(px*20)));
   set(36,20);
@@ -64,7 +65,7 @@ function show(typed,wait){const s=steps[at];save();
   document.querySelector('#bar i').style.width=(at+1)/steps.length*100+'%';
   $('place').textContent=s.sc.title;$('mcq').hidden=!s.q;$('box').hidden=!!s.q;clearInterval(timer);timer=0;STAGE.talk(null);
   if(s.q){place();mcq(s)}else{
-    STAGE.set(s.sc.bg,s.cast,s.prop);$('who').textContent=s.who;$('note').textContent=s.note;$('text').className=s.bn?'bn':'';left=s.text;
+    STAGE.set(s.sc.bg,s.cast,s.prop);$('who').textContent=s.who;$('note').textContent=s.note;$('text').className=(s.bn?'bn':'')+(S.verse?' verse':'');left=s.text;
     finish();place();typed&&!calm&&type(s,wait)}
   for(const n of steps.slice(at+1,at+4))n.q||STAGE.preload(n.sc.bg,n.cast,n.prop)}
 // screen change for MCQ breaks: big blocks spread from the middle in countable frames, then clear the same way
