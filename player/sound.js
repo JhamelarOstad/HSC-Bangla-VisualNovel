@@ -1,7 +1,7 @@
 /* Soft Game Boy style effects, made in the browser (no audio files). SFX.play(name), SFX.toggle() */
 {
-let ac=null,out=null,on=true;try{on=localStorage['vn-sound']!=='off'}catch{}
-function wake(){if(!on)return;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2400;out=ac.createGain();out.gain.value=.5;out.connect(f);f.connect(ac.destination)}if(ac.state==='suspended')ac.resume()}catch{ac=null}}
+let ac=null,out=null,on=true,held=false;try{on=localStorage['vn-sound']!=='off'}catch{}
+function wake(){if(!on||held)return;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2400;out=ac.createGain();out.gain.value=.5;out.connect(f);f.connect(ac.destination)}if(ac.state==='suspended')ac.resume()}catch{ac=null}}
 // one note: frequency, start, length, volume, wave, slide-to frequency
 function n(f,at=0,len=.08,vol=.12,wave='square',to=0){const t=ac.currentTime+.005+at,o=ac.createOscillator(),g=ac.createGain();o.type=wave;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.02)}
@@ -20,5 +20,5 @@ const FX={
   water:()=>[0,.22,.4].forEach((t,i)=>{hiss(t,.2,.07,700-i*120);n(300-i*40,t,.12,.05,'triangle',420)}), night:()=>[0,.12,.24,.6,.72,.84].forEach(t=>n(2050,t,.05,.03,'triangle')),
   wings:()=>[0,.13,.26,.39].forEach(t=>hiss(t,.09,.12,700)), fire:()=>[0,.07,.18,.24,.37,.45].forEach((t,i)=>hiss(t,.05,.1+i%2*.05,1700)), shout:()=>tune([392,523,392,587],.11,.1,'triangle')};
 addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);
-window.SFX={play(k){if(on&&ac&&FX[k])try{FX[k]()}catch{}},toggle(){on=!on;try{localStorage['vn-sound']=on?'on':'off'}catch{}wake();if(on)this.play('tap');return on},get on(){return on},names:Object.keys(FX)};
+window.SFX={play(k){if(on&&ac&&!held&&FX[k])try{FX[k]()}catch{}},toggle(){on=!on;try{localStorage['vn-sound']=on?'on':'off'}catch{}wake();if(on)this.play('tap');return on},hold(v){held=v;try{v?ac?.suspend():wake()}catch{}},get on(){return on},names:Object.keys(FX)};
 }

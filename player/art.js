@@ -57,7 +57,7 @@ function face(L,m,act){
  if(L.mus=='thick') s+=p('M-32 36Q-18 20 0 28Q18 20 32 36Q12 38 0 33Q-12 38 -32 36Z',K,3);
  if(L.mus=='grey') s+=p('M-28 35Q-16 22 0 28Q16 22 28 35Q12 37 0 33Q-12 37 -28 35Z',G3,3.5);
  if(L.glass) s+=c(-25,3,19,'none',4)+c(25,3,19,'none',4)+p('M-6 1Q0 -3 6 1M-44 0L-56 -4M44 0L56 -4','none',4);
- if(L.lash) s+=c(0,-32,4.5,K,0);
+ if(L.lash&&!L.notip) s+=c(0,-32,4.5,K,0);
  return s;
 }
 const HB={ // behind the head
