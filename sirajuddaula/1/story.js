@@ -1,6 +1,7 @@
-/* প্রথম অঙ্ক, retold. See the top of story.js. */
-Object.assign(STORY.sfx, {jahaj:'water', gown:'water', phera:'water', sorbonash:'water', chithi:'water', panchjahaj:'shout', jolsa:'band', shart:'night', doulot:'night', hana:'crash', ghoshona:'band', durgo:'crash', hishab:'crash', bondi:'thud', nishan:'crash', nobab:'band', jobab:'thud', alinagar:'fire', '*nababchithi':'rip', '*nishan':'wings'});
-STORY.script += `
+/* প্রথম অঙ্ক, retold. See ../settings.js. */
+Object.assign(STORY, {title: 'সিরাজউদ্দৌলা: অঙ্ক ১', key: 'sirajuddaula-1', cover: 'nababcover', next: '../2/',
+sfx: {jahaj:'water', gown:'water', phera:'water', sorbonash:'water', chithi:'water', panchjahaj:'shout', jolsa:'band', shart:'night', doulot:'night', hana:'crash', ghoshona:'band', durgo:'crash', hishab:'crash', bondi:'thud', nishan:'crash', nobab:'band', jobab:'thud', alinagar:'fire', '*nababchithi':'rip', '*nishan':'wings'},
+script: `
 # lekhok | nababcover | নাট্যকার আর নাটক | ২, ৯
 নাটক শুরুর আগে নাট্যকারকে চিনে নিই। সিকান্‌দার আবু জাফরের জন্ম ১৯১৯ সালে, সাতক্ষীরার তালা উপজেলার তেঁতুলিয়া গ্রামে। (টেস্ট পেপারে সালটা ১৯১৮ দেওয়া আছে।)
 তিনি মূলত কবি, পেশায় সাংবাদিক। পড়েছেন তালা বিডি ইংরেজি উচ্চ বিদ্যালয়ে, পরে কলকাতার সুরেন্দ্রনাথ কলেজে (আগের নাম রিপন কলেজ)। নজরুলের ‘নবযুগ’ পত্রিকায় কাজ করেছেন, ১৯৫৩ পর্যন্ত ছিলেন রেডিও পাকিস্তানে।
@@ -492,6 +493,7 @@ umi: ভয় নয়, বেগম সাহেবা, ভক্তি। �
 = ২২ | umi: দওলত আমার কাছে ভগবানের দাদামশায়ের চেয়েও বড়।
 > আমি টাকার পূজা করি। টাকার জন্যই সিরাজের বদলে শওকতকে চাই। কাজ কতদূর এগিয়েছি, এই দেখুন।
 umi: আমি [দওলতের পূজারি]। তা না হলে সিরাজকে ফেলে শওকতের মতো রত্নকে কেউ খোঁজে? মুখের কথায় কাজ কী, এই দেখুন কতদূর এগিয়েছি।
+@ umi:smug:cl ghaseti:happy:c rajballabh:happy:cr
 * nababchithi
 পকেট থেকে একখানা চিঠি বের করে তিনি ঘসেটির হাতে দিলেন। নিচের সইটা দেখেই বেগম খুশিতে চেঁচিয়ে উঠলেন, এ যে [ড্রেক সাহেবের]!
 > শওকত যুদ্ধ ঘোষণা করলেই সিরাজের সেনাপতিদের সৈন্যরা যেন রাজধানী আক্রমণ করে। তাহলে সিরাজ হারবেই।
@@ -546,4 +548,4 @@ siraj: মোহনলাল আপনাকে প্রাসাদে পৌ�
 > বেশিদিন নবাব থাকতে পারবে না। একদিন কেয়ামত নামবে, আমি নিজের চোখে দেখব।
 ghaseti: নবাবির বড় সাধ? সে সাধ তোমার দুদিনেই ঘুচবে। তোমার মাথার উপর [কেয়ামত] ভেঙে পড়বে, আর আমি বেঁচে থেকে তা দেখব! দেখব!
 ? a1q3
-`;
+`});

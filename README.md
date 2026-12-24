@@ -8,7 +8,7 @@ Free visual novels of HSC Bangla stories, with simple Bangla explanations and bo
 - `player/`: the player, art and sounds that every story shares
 - `oporichita/`: অপরিচিতা (`story.js` is the text and scenes, `quiz.js` is the MCQs)
 - `masi-pisi/`: মাসি-পিসি
-- `sirajuddaula/`: সিরাজউদ্দৌলা (one `actN.js` file per act)
+- `sirajuddaula/`: সিরাজউদ্দৌলা (retold), one folder per act (`1/` to `4/`). `settings.js` holds the names and notices all four share.
 - `bilasi/`: বিলাসী
 - `meghnad/`: বিভীষণের প্রতি মেঘনাদ
 - `raincoat/`: রেইনকোট (retold)
