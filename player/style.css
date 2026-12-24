@@ -72,5 +72,6 @@ button:focus-visible{outline:3px dashed #888;outline-offset:-4px}
 /* retold stories: key words, lines quoted from the book, and the notice before the start */
 mark{background:#d9d9d9;color:inherit;font-weight:700;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #src{display:none}#box.orig #src{display:block;width:fit-content;background:var(--k);color:#fff;font:600 max(12px,min(3.3cqh,21px))/1.5 'Noto Sans Bengali','Hind Siliguri',sans-serif;padding:0 8px;margin:0 0 .6cqh}
+#who:not(:empty)~#src{margin-top:calc(var(--px)*4)!important}
 #box.orig #text{border-left:calc(var(--px)*3) solid var(--k);padding-left:calc(var(--px)*5);font-weight:700}
 #over .warn{display:block;max-width:62ch;margin:0 auto}#over .warn p{max-width:none}#over .warn button{border:0;box-shadow:var(--notch);background:var(--k);color:#fff;min-height:46px;padding:0 24px;margin:var(--b);font-weight:700;font-size:17px}
