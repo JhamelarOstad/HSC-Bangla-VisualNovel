@@ -4,18 +4,21 @@ const $=i=>document.getElementById(i),S=window.STORY,Q=window.QUIZ,KEY='vn-'+S.k
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const steps=[],scenes=[];
 { let sc={},cast=[],prop='',note='';
-  for(const raw of S.script.trim().split('\n')){ const l=raw.trim(); if(!l)continue;
+  for(const raw of S.script.trim().split('\n')){ let l=raw.trim(),src=''; if(!l)continue;
+    if(S.retold&&l[0]==='='){const i=l.indexOf('|');src=l.slice(1,i).trim();l=l.slice(i+1).trim()} // a line in the writer's own words, with its book page
     const c=l[0],rest=l.slice(1).trim();
-    if(c==='#'){const[id,bg,title]=rest.split('|').map(x=>x.trim());sc={id,bg,title};cast=[];prop='';scenes.push({title,at:steps.length});}
+    if(c==='#'){const[id,bg,title,page]=rest.split('|').map(x=>x.trim());sc={id,bg,title,page};cast=[];prop='';scenes.push({title,at:steps.length});}
     else if(c==='@')cast=rest?rest.split(/\s+/).map(x=>{const[id,mood='neutral',slot='c',v='']=x.split(':');return{id,mood,slot,v}}):[];
     else if(c==='*')prop=rest;
     else if(c==='>')note=rest;
     else if(c==='?'){scenes.push({title:'MCQ break',at:steps.length,quiz:rest});Q[rest].forEach((q,i)=>steps.push({sc,q,i,n:Q[rest].length,set:rest}));}
     else{ let who='',by='',text=l,bn=false; const m=l.match(/^(\w+):\s*(.+)$/);
       if(c==='~'){who=S.names[by=S.me||'anupam'];text='“'+rest+'”';bn=true}
-      else if(m&&S.names[m[1]]){who=S.names[by=m[1]];text='“'+m[2]+'”';bn=true}
+      else if(m&&S.names[m[1]]){who=S.names[by=m[1]];text=S.retold&&!src?m[2]:'“'+m[2]+'”';bn=true}
+      else if(src)text='“'+l+'”';
+      const marks=[];if(S.retold)for(let i;(i=text.indexOf('['))>=0;){const j=text.indexOf(']',i);marks.push([i,j-1]);text=text.slice(0,i)+text.slice(i+1,j)+text.slice(j+1)} // [the writer's key words]
       if(S.verse)text=text.replace(/ \/ /g,'\n'); // poems keep their line breaks
-      steps.push({sc,cast,prop,note,who,by,text,bn});note='';}
+      steps.push({sc,cast,prop,note,who,by,text,bn,src,marks});note='';}
   }}
 let at=0,ans={},timer=0,left=null;
 try{const o=JSON.parse(localStorage[KEY]||'{}');at=Math.min(o.at|0,steps.length-1);ans=o.ans||{};for(const k in ans)if(k.startsWith('NCTB ')){ans[k.replace('NCTB','বোর্ড বই')]=ans[k];delete ans[k]}}catch{}
@@ -51,11 +54,15 @@ function place(){const s=steps[at],box=$('box'),tail=$('tail'),st=$('stage');if(
   g.fillStyle=B;for(let i=0;i<18;i++){const[X,n]=row(i);g.fillRect(X-2,i,n+4,i>15?1:2)}
   g.fillStyle='#fff';for(let i=2;i<18;i++){const[X,n]=row(i);g.fillRect(X,i,n,1)}g.fillRect(row(17)[0],18,row(17)[1],2);
   tail.style.left=snap(x)-px*18+'px';tail.style.top=box.offsetTop-px*20+'px'}
-function finish(){clearInterval(timer);timer=0;STAGE.talk(null);$('text').textContent=left;$('note').style.visibility=$('more').style.visibility=''}
+// puts letters a to b of a line on screen, with the key words highlighted
+function put(el,s,a=0,b=s.text.length){if(!s.marks.length){el.textContent=s.text.slice(a,b);return}
+  const out=[];let at=a;for(const[i,j]of s.marks){const x=Math.max(i,a),y=Math.min(j,b);if(x>=y)continue;out.push(s.text.slice(at,x));const m=document.createElement('mark');m.textContent=s.text.slice(x,y);out.push(m);at=y}
+  el.replaceChildren(...out,s.text.slice(at,b))}
+function finish(){clearInterval(timer);timer=0;STAGE.talk(null);put($('text'),left);$('note').style.visibility=$('more').style.visibility=''}
 // text arrives in small jumps, a few letters per beat
-function type(s,wait){const t=s.text,a=cut(t),jump=a.length>120?3:2,who=target(s);let n=wait?-jump*7:0,beat=0;left=t;clearInterval(timer);$('note').style.visibility=$('more').style.visibility='hidden';
-  const vis=document.createElement('span'),off=document.createElement('s');off.textContent=t;$('text').replaceChildren(vis,off);STAGE.talk(who&&who.ids||null);
-  timer=setInterval(()=>{n+=jump;if(n<=0)return;if(beat++%2===0)sfx('type');vis.textContent=a.slice(0,n).join('');off.textContent=a.slice(n).join('');if(n>=a.length)finish()},60)}
+function type(s,wait){const t=s.text,a=cut(t),jump=a.length>120?3:2,who=target(s);let n=wait?-jump*7:0,beat=0;left=s;clearInterval(timer);$('note').style.visibility=$('more').style.visibility='hidden';
+  const vis=document.createElement('span'),off=document.createElement('s');put(off,s);$('text').replaceChildren(vis,off);STAGE.talk(who&&who.ids||null);
+  timer=setInterval(()=>{n+=jump;if(n<=0)return;if(beat++%2===0)sfx('type');const k=a.slice(0,n).join('').length;put(vis,s,0,k);put(off,s,k);if(n>=a.length)finish()},60)}
 function noise(s,p){ // what a step sounds like, given the step before it
   if(!p||p.sc!==s.sc)return sfx(fx[s.sc.id]||'scene');
   if(s.q)return sfx('next');
@@ -63,9 +70,9 @@ function noise(s,p){ // what a step sounds like, given the step before it
   sfx(s.by&&s.by!==p.by&&fx['@'+s.by]||'next')}
 function show(typed,wait){const s=steps[at];save();
   document.querySelector('#bar i').style.width=(at+1)/steps.length*100+'%';
-  $('place').textContent=s.sc.title;$('mcq').hidden=!s.q;$('box').hidden=!!s.q;clearInterval(timer);timer=0;STAGE.talk(null);
+  $('place').textContent=s.sc.title+(s.sc.page?' | বোর্ড বই, পৃ. '+s.sc.page:'');$('mcq').hidden=!s.q;$('box').hidden=!!s.q;clearInterval(timer);timer=0;STAGE.talk(null);
   if(s.q){place();mcq(s)}else{
-    STAGE.set(s.sc.bg,s.cast,s.prop);$('who').textContent=s.who;$('note').textContent=s.note;$('text').className=(s.bn?'bn':'')+(S.verse?' verse':'');left=s.text;
+    STAGE.set(s.sc.bg,s.cast,s.prop);$('who').textContent=s.who;$('note').textContent=s.note;$('text').className=(s.bn?'bn':'')+(S.verse?' verse':'');left=s;if(S.retold){$('box').classList.toggle('orig',!!s.src);$('src').textContent=s.src?'মূল বইয়ের লাইন, পৃ. '+s.src:''}
     finish();place();typed&&!calm&&type(s,wait)}
   for(const n of steps.slice(at+1,at+4))n.q||STAGE.preload(n.sc.bg,n.cast,n.prop)}
 // screen change for MCQ breaks: big blocks spread from the middle in countable frames, then clear the same way
@@ -93,11 +100,14 @@ const all=Object.values(Q).flat(),score=l=>`${l.filter(q=>ans[q.no]===q.a).lengt
 function over(html,cls){clearInterval(timer);timer=0;STAGE.talk(null);const o=$('over');o.className=cls||'';o.innerHTML=html;o.hidden=false;$('tools').hidden=cls==='title';if(cls==='title'){$('box').hidden=$('mcq').hidden=$('tail').hidden=true;$('place').textContent=S.by}}
 function shut(){$('over').hidden=true;$('tools').hidden=false}
 // who made it, for stories with credits: true
-const CREDITS=`<div class="credits">Directed by: Zamee<br><b>Built with Claude Opus 5.6</b><br>Beta tested by:<br>Zaima Khanam Warda, Radon'26<br>Fabliha Tasnim, Markup'26<br>Rehnuma Tarannum Prova, Nexus'26<br><small>Text: NCTB Bangla book, ${S.book||'সাহিত্যপাঠ'}</small></div>`;
+const CREDITS=`<div class="credits">Directed by: Zamee<br><b>Built with Claude Opus 5.6</b><br>Beta tested by:<br>Zaima Khanam Warda, Radon'26<br>Fabliha Tasnim, Markup'26<br>Rehnuma Tarannum Prova, Nexus'26<br><small>${S.retold?'Retold from the':'Text:'} NCTB Bangla book, ${S.book||'সাহিত্যপাঠ'}</small></div>`;
 function title(){const n=steps[at];if(!n.q)STAGE.preload(n.sc.bg,n.cast,n.prop);STAGE.set(COVER,[],'');over(`<a class="home" href="../">All stories</a><h1>${S.title}</h1><p>Tap the right side for next, the left side for back.</p><div>${at?'<button data-a="go">Continue</button><button data-a="new">Start over</button>':'<button data-a="new">Start</button>'}</div>${S.credits?CREDITS:''}`,'title');$('over').classList.toggle('cred',!!S.credits);$('over').classList.toggle('long',S.title.length>12)}
+// retold stories say so before they start
+function warn(){over(`<div class="warn"><h2>Before you start</h2><p>${S.warn||"The original is still under copyright, so it's retold here in our own words, with every event and detail kept. Read the original in your NCTB book, and don't quote this narration as the writer's words in exams."}</p><p><mark>Highlighted words</mark> are key words from the book. Lines with a page number are quoted from it.</p><button data-a="ok">OK, start the story</button></div>`)}
 function end(){STAGE.set(COVER,[],'');over(`<h1>সমাপ্ত</h1><p>MCQ score: ${score(all)}</p><div><button data-a="last">Back</button><button data-a="retry">Clear answers and restart</button></div>`,'title')}
 function menu(){if(wiping)return;if(timer)finish();sfx('open');over(`<button class="close" data-a="x">Close</button><h2>Scenes</h2><div class="list">${scenes.map((s,i)=>{const now=at>=s.at&&(!scenes[i+1]||at<scenes[i+1].at);return`<button data-s="${s.at}" class="${s.quiz?'q':''} ${now?'now':''}">${esc(s.title)}${s.quiz?' ('+score(Q[s.quiz])+')':''}</button>`}).join('')}</div>`)}
 $('over').onclick=e=>{const b=e.target.closest('button');if(!b||wiping)return;if(b.dataset.s&&steps[+b.dataset.s].q)return wipe(()=>{at=+b.dataset.s;shut();show();sfx('quiz')},true);const a=b.dataset.a;if(a==='copy'){sfx('tap');const done=t=>b.textContent=t;try{navigator.clipboard.writeText(LINK).then(()=>done('Copied'),()=>done('Copy it from above'))}catch{done('Copy it from above')}return}sfx(a==='x'||a==='last'?'close':b.dataset.s?'tap':'start');
+  if(a==='new'&&S.retold)return warn();if(a==='ok')at=0;
   if(b.dataset.s)at=+b.dataset.s;if(a==='new')at=0;if(a==='retry'){at=0;ans={}}if(a==='last')at=steps.length-1;
   shut();show(a!=='x'&&a!=='last')};
 $('next').onclick=()=>go(1);$('back').onclick=()=>go(-1);$('menu').onclick=menu;
