@@ -10,6 +10,7 @@ Free visual novels of HSC Bangla stories, with simple Bangla explanations and bo
 - `masi-pisi/`: মাসি-পিসি
 - `bilasi/`: বিলাসী
 - `meghnad/`: বিভীষণের প্রতি মেঘনাদ
+- `lalsalu/`: লালসালু, retold in parts. `lalsalu/index.html` lists the parts and each part has its own folder (`1/`, ...). `home` in `story.js` names the button that goes back to the list. Its art is in `player/art-lalsalu.js`.
 
 ## Adding a story
 1. Copy `oporichita/` to a new folder. The folder name becomes the story's address, so don't change it after sharing the link.
