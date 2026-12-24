@@ -111,7 +111,7 @@ function title(){const n=steps[at];if(!n.q)STAGE.preload(n.sc.bg,n.cast,n.prop);
 const RED='#b8101f';
 function warn(){wipe(()=>over(`<div class="warn"><i class="sign"></i><h2>Before you start</h2><p>${S.warn||"The original is still under copyright, so it's retold here in our own words, with every event and detail kept. Read the original in your NCTB book, and don't quote this narration as the writer's words in exams."}</p><p><mark>Highlighted words</mark> are key words from the book. Lines with a page number are quoted from it.</p><button data-a="ok">OK, start the story</button></div>`,'red'),true,RED)}
 let ended=false; // the last screen, where a tap on the left goes back into the story
-function end(){STAGE.set(COVER,[],'');over(`<h1>${S.next?'পর্ব শেষ':'সমাপ্ত'}</h1><p>MCQ score: ${score(all)}</p><div><button data-a="retry">Clear answers and restart</button><button data-a="on">${S.next?'Next part':'Next'}</button></div>`,'title');ended=true}
+function end(){STAGE.set(COVER,[],'');over(`<h1>${S.next?'পর্ব শেষ':'সমাপ্ত'}</h1>${all.length?`<p>MCQ score: ${score(all)}</p>`:''}<div><button data-a="retry">Clear answers and restart</button><button data-a="on">${S.next?'Next part':'Next'}</button></div>`,'title');ended=true}
 // what follows the last screen: the next part of a long story, or the goodbye screen
 const onward=()=>{if(S.next){sfx('start');location.href=S.next}else outro()};
 /* The goodbye screen is smooth Material You on purpose, unlike the pixel look before it.

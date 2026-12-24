@@ -10,6 +10,7 @@ Free visual novels of HSC Bangla stories, with simple Bangla explanations and bo
 - `masi-pisi/`: মাসি-পিসি
 - `bilasi/`: বিলাসী
 - `meghnad/`: বিভীষণের প্রতি মেঘনাদ
+- `lalsalu/`: লালসালু, retold in parts. `lalsalu/index.html` lists the parts and each part has its own folder (`1/`, ...). `home` in `story.js` names the button that goes back to the list. Its art is in `player/art-lalsalu.js`.
 - `raincoat/`: রেইনকোট (retold)
 - `kopildas/`: কপিলদাস মুর্মুর শেষ কাজ (retold)
 - `necklace/`: নেকলেস (our own translation from the French, which is in the public domain)
