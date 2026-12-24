@@ -5,7 +5,7 @@ const ROWS=260,SS=3,TICK=250; // 260 pixel rows; 4 ticks a second, so the frames
 const TONE=[20,92,170,212,236,255],BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 const cv=document.createElement('canvas'),cx=cv.getContext('2d');cv.id='pix';document.getElementById('art').append(cv);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,H=ROWS,s=1,ox=0,cache=new Map(),now=null,tick=0,talker=null,want=0,gen=0;
+let W=0,H=ROWS,s=1,ox=0,cache=new Map(),now=null,tick=0,held=false,talker=null,want=0,gen=0;
 function size(){const e=document.getElementById('stage'),px=e.clientHeight/ROWS;W=Math.max(200,Math.ceil(e.clientWidth/px));cv.width=W;cv.height=H;
   s=Math.max(W/1600,H/740);ox=(W-1600*s)/2;cache=new Map();gen++;e.style.setProperty('--px',px+'px');}
 // x position of a slot, pulled in a little on narrow screens so nobody is cut off
@@ -39,11 +39,12 @@ function paint(){if(!now)return;const o=now,F=ART.frames(o.bg),fast=ART.fast(o.b
     const m=who(c,act).img||who(c,'').img;if(!m)return;const bob=calm?0:((tick+i*3)>>2)%2;
     cx.drawImage(m,Math.round(slotX(c.slot)+VB[0]*k),Math.round((258+ART.drop(c.id))*s+VB[1]*k)+bob+shake)});
   if(o.prop&&ART.has(o.prop)){const m=card(o.prop).img;if(m)cx.drawImage(m,Math.round(slotX(cardSlot(o.cast))-150*s),Math.round(105*s)+(calm?0:[0,0,1,1][(tick>>1)%4]))}}
-if(!calm)setInterval(()=>{tick++;if(!document.hidden)paint()},TICK);
+if(!calm)setInterval(()=>{if(held)return;tick++;if(!document.hidden)paint()},TICK);
 window.STAGE={
   async set(b,cast,prop){const o={bg:b,cast,prop},id=++want;await need(o,false);if(id!==want)return;now=o;paint();need(o,true)},
   preload(b,cast,prop){return need({bg:b,cast,prop},false)},
   talk(ids){talker=ids},
+  pause(v){held=v},
   // where a speaker stands, in screen pixels from the left; null when off screen
   x(id,cast,prop){const px=document.getElementById('stage').clientHeight/ROWS,c=cast.find(c=>c.id===id);if(c)return slotX(c.slot)*px;return id==='*'&&prop?slotX(cardSlot(cast))*px:null}};
 size();let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(now)STAGE.set(now.bg,now.cast,now.prop);window.VN?.place()},150)});
