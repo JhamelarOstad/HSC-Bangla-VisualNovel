@@ -43,7 +43,7 @@ function place(){const s=steps[at],box=$('box'),tail=$('tail'),st=$('stage');if(
     tail.style.left=left-px*12+'px';tail.style.top=box.offsetTop+box.offsetHeight/2-px*6+'px';return}
   let x=Math.max(left+px*10,Math.min(left+w-px*10,t.at));
   // the name sits at whichever end leaves room for the pointer
-  const L=left+tag,Rt=left+w-tag,atLeft=x>=L||(x>Rt&&L-x<x-Rt)||(!!S.credits&&L-x<px*40&&t.at<W/2);x=atLeft?Math.max(x,L):Math.min(x,Rt);
+  const L=left+tag,Rt=left+w-tag,atLeft=x>=L||(x>Rt&&L-x<x-Rt)||(!!S.nameLeft&&L-x<px*40&&t.at<W/2);x=atLeft?Math.max(x,L):Math.min(x,Rt);
   if(!atLeft){who.style.left='auto';who.style.right=px*4+'px'}
   const lean=Math.max(-1,Math.min(1,(t.at-x)/(px*20)));
   set(36,20);

@@ -1,6 +1,6 @@
 /* মাসি-পিসি: story content only. The format is explained at the top of oporichita/story.js. */
 window.STORY = {
-title: 'মাসি-পিসি', by: 'মানিক বন্দ্যোপাধ্যায়', key: 'masi-pisi', cover: 'khalcover', credits: true,
+title: 'মাসি-পিসি', by: 'মানিক বন্দ্যোপাধ্যায়', key: 'masi-pisi', cover: 'khalcover', credits: true, nameLeft: true,
 names: {masi:'মাসি', pisi:'পিসি', koilash:'কৈলাশ', rahman:'বুড়ো রহমান', kanai:'কানাই চৌকিদার', dujon:'মাসি-পিসি'},
 as: {dujon:['masi','pisi']},
 sfx: {khal:'water', bhata:'water', lorai:'night', hak:'night', raat:'night', prostuti:'water',

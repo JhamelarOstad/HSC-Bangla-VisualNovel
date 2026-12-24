@@ -8,7 +8,7 @@
    text                  narration: the book's original text
    ? id                  MCQ break (see quiz.js)                                      */
 window.STORY = {
-title: 'অপরিচিতা', by: 'রবীন্দ্রনাথ ঠাকুর', key: 'oporichita',
+title: 'অপরিচিতা', by: 'রবীন্দ্রনাথ ঠাকুর', key: 'oporichita', credits: true,
 names: {anupam:'অনুপম', ma:'মা', mama:'মামা', harish:'হরিশ', binu:'বিনুদাদা', shombhu:'শম্ভুনাথবাবু', kallyani:'কল্যাণী', voice:'অচেনা কণ্ঠ', girl:'মেয়েটি', shakra:'সেকরা', railman:'রেলওয়ে কর্মচারী', master:'স্টেশন-মাস্টার', jatri:'বরযাত্রীরা', shobai:'বাড়ির সকলে', sap:'কালো সাপ', hash:'রাজহংস', baba:'শম্ভুনাথবাবু', shopno:'মেয়েটি'},
 as: {baba:'shombhu', shopno:'kallyani', girl:['girl','kallyani'], shobai:['ma','mama'], sap:'*', hash:'*'}, // speakers drawn as someone else ('*' = the picture card)
 sfx: {jatra:'band', dokkhojoggo:'crash', raat:'train', dhua:'train', kamra:'train', ticket:'train', konthoshor:'whistle', shokal:'whistle', naam:'whistle', // sounds from sound.js: by scene, *picture and @speaker

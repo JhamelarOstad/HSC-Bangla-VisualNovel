@@ -1,6 +1,6 @@
 /* বিলাসী: story content only. The format is explained at the top of oporichita/story.js. */
 window.STORY = {
-title: 'বিলাসী', by: 'শরৎচন্দ্র চট্টোপাধ্যায়', key: 'bilasi', cover: 'bilasicover', credits: true,
+title: 'বিলাসী', by: 'শরৎচন্দ্র চট্টোপাধ্যায়', key: 'bilasi', cover: 'bilasicover', credits: true, nameLeft: true,
 names: {nera:'ন্যাড়া', mrit:'মৃত্যুঞ্জয়', bilasi:'বিলাসী', khura:'খুড়া', bhabi:'আত্মীয়ের স্ত্রী', montro:'সাপের মন্ত্র', sapure:'মৃত্যুঞ্জয়'},
 as: {montro:'nera', mrit:['mrit','mritrogi','sapure']},
 sfx: {baganraat:'night', baganghor:'night', hamla:'shout', smriti:'night', sapdhora:'snake', dongshon:'snake',
