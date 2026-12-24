@@ -4,7 +4,7 @@ window.STORY = {
 title: 'লালসালু: পর্ব ৫', by: 'সৈয়দ ওয়ালীউল্লাহ্', key: 'lalsalu-5', cover: 'salucover', credits: true, nameLeft: true, retold: true, book: 'সহপাঠ', home: 'All parts', next: '../6/',
 names: {majid:'মজিদ', rahima:'রহিমা', hasu:'হাসুনির মা', khalek:'খালেক ব্যাপারী', amena:'আমেনা বিবি', tanu:'তানু বিবি'},
 as: {hasu:['hasushari','hasu']},
-sfx: {palki:'night', shap:'snake', pak:'snake', kuasha:'night', jhalor:'scene', '*palkid':'scene', '*glash':'water', '*khilal':'tap', '*talgach':'wings', '@khalek':'thud'},
+sfx: {palki:'night', shap:'snake', pak:'snake', kuasha:'night', jhalor:'scene', '*palkid':'scene', '*glash':'water', '*khilal':'tap', '*talgach':'wings', '*shalu':'ting', '@khalek':'thud'},
 script: `
 # roja | andormahal | শুক্রবারের রোজা | ১০৮
 @ amena:sad:c
@@ -253,7 +253,6 @@ hasu: তানার হুঁশ হইছে। বাড়ি যাইত�
 
 # kuasha | kuashapoth | কুয়াশার ভেতর পালকি | ১১৫
 @
-* palkid
 আমেনা বিবিকে নিয়ে পালকি চলে কুয়াশা-মাখা চাঁদের আলোয়। কিছুক্ষণ পরে গাছগাছালির আড়ালে [মিলিয়ে যায়]।
 *
 @ khalek:neutral:cl majid:neutral:cr
