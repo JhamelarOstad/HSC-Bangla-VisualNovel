@@ -1,7 +1,7 @@
 /* বিভীষণের প্রতি মেঘনাদ: story content only. The format is explained at the top of oporichita/story.js.
    verse: true turns " / " into a line break, so the poem keeps its lines. */
 window.STORY = {
-title: 'বিভীষণের প্রতি মেঘনাদ', by: 'মাইকেল মধুসূদন দত্ত', key: 'meghnad', cover: 'lankacover', credits: true, verse: true,
+title: 'বিভীষণের প্রতি মেঘনাদ', by: 'মাইকেল মধুসূদন দত্ত', key: 'meghnad', cover: 'lankacover', credits: true, nameLeft: true, verse: true,
 names: {meghnad:'মেঘনাদ', bibhishan:'বিভীষণ'},
 sfx: {sabha:'band', joggo:'fire', lokkhon:'thud', dwar:'thud', bidhu:'night', sorobor:'water', shingho:'shout', ron:'crash', nandan:'swan', prolay:'water', shibir:'water', megh:'crash',
   '*talwar':'rip', '*kit':'wings', '*phoni':'snake', '*jol':'water', '*shastro':'pop'},
