@@ -180,4 +180,5 @@ Object.assign(PROP,{
  dolil:()=>r(-80,-98,160,190,W,7)+p('M-52 -66H52M-52 -40H52M-52 -14H30M-52 12H40','none',6,G3)+c(40,56,23,G3,5)+p('M30 74l-8 26l16 -10l14 12l0 -28','none',5)+p('M-56 62q20 -24 30 0t30 -4','none',5),
  hati:()=>g('translate(-26,-6)',p('M-78 60V-10Q-84 -76 -10 -80Q40 -84 54 -50Q90 -50 88 -10Q86 40 70 62Q92 70 98 50','none',14)+p('M-78 60V-10Q-84 -76 -10 -80Q40 -84 54 -50Q90 -50 88 -10L70 20L44 10V60H18V24H-30V60Z',G3,6)+p('M60 10Q70 60 112 44M66 2Q90 40 120 20','none',8)+c(66,-24,5,K,0)+rep(7,i=>p(`M${-66+i*18} ${-40-(i%2)*14}l-4 22`,'none',5,G4)))+g('translate(86,86)',e(0,0,20,10,K)+p('M18 -4q14 -14 24 -10M18 0q16 -4 26 4M-10 8l-8 10M2 9l0 11M12 8l8 10','none',4))
 });
+A.place={hut,tree,kathal,ripple,water,boat,lamp,moon,straw,basket}; // for the other rural art files
 })();
