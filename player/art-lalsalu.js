@@ -30,8 +30,10 @@ Object.assign(LOOK,{
  solemon:{hair:'bald',body:'chador',age:1,wide:.84,over:sunk+beard(W,118)},
  rahima:{hair:'braid',body:'sari',sari:G1,border:K,veil:1,lash:1,wide:1.2},
  bhokto:{hair:'bun',body:'sari',sari:G2,border:G4,veil:1,lash:1}, bhokto2:{hair:'grey',body:'gamcha',age:1,over:beard(G2,98)},
+ hasu:{hair:'braid',body:'sari',sari:W,border:G3,veil:1,lash:1,wide:.92},
+ bap:{hair:'grey',body:'gamcha',age:1,wide:.8,s:1.07,dy:-6,over:sunk+beard(W,112)}, buri:{hair:'bun',body:'than',veil:1,age:1,wide:.84,s:.8,dy:68,over:sunk+p('M-22 -34Q0 -40 22 -34','none',3,G3)},
  dudu:{hair:'grey',body:'gamcha',age:1,wide:.94,over:beard(G3,90)}, chhele:{hair:'kodom',body:'khali',s:.62,dy:146}});
-const noTip=c(0,-32,6,W,0);for(const i of['rahima','bhokto'])LOOK[i].over=noTip; // no tip on the forehead: these are Muslim women
+const noTip=c(0,-32,6,W,0);for(const i of['rahima','bhokto','hasu'])LOOK[i].over=noTip; // no tip on the forehead: these are Muslim women
 
 /* ---------- places ---------- */
 const hut=(x,y,s,n)=>g(`translate(${x},${y}) scale(${s})`,p('M-150 0V-120H150V0Z',n?'url(#matn)':'url(#mat)',5,G4)+r(-34,-104,68,104,n?K:G4,5,G4)+p('M-196 -100Q-150 -190 -110 -224H110Q150 -190 196 -100Q0 -120 -196 -100Z',n?G4:'url(#straw)',6,n?G5:G4)+p('M-190 -6H190V16H-190Z',n?G5:G3,4,G4));
@@ -86,10 +88,28 @@ Object.assign(BG,{
   +rep(8,i=>{const x=600+i*128,b=(i+k.T)%4<2?0:7;return p(`M${x-34} 436V${392+b}Q${x-30} ${346+b} ${x+16} ${350+b}Q${x+34} ${366+b} ${x+18} 436Z`,G4,4,K)+c(x+34,352+b,19,G4,4,K)+p(`M${x+30} ${384+b}q34 6 40 30q-22 -4 -34 -14`,W,4,K)})+r(0,430,1600,310,G1,0)+p('M0 432H1600','none',5,G4)+rep(60,i=>{const x=rnd(i,8)*1600,y=460+rnd(i,9)*260;return p(`M${x} ${y}v-18M${x+8} ${y}v-14`,'none',4,G3)})
   +[[380,470],[1240,490],[880,476]].map(([x,y])=>g(`translate(${x},${y})`,p('M-60 30Q-40 0 -70 -34H70Q40 0 60 30Z','url(#pakadhan)',5,G4)+p('M-40 0H40','none',8,G4))).join('')
 });
+Object.assign(BG,{
+ // the grave seen from close by at night, the cloth lifting in the wind
+ mazarraatkache:()=>r(0,0,1600,740,K,0)+stars(90,280)+[90,1500].map(x=>tree(x,440,1.2,G5,G5)).join('')+floor(430,'#262626')+c(800,350,330+(k.T%2)*14,'#3a3a3a',0)+[330,1270].map(x=>r(x-14,90,28,360,G4,5,K)).join('')+p('M240 110L800 0L1360 110Z',G4,7,K)+rep(24,i=>p(`M${310+i*41} 116l${20+k.sw*5} 28l${20-k.sw*5} -28Z`,i%2?G2:G3,3,K))+grave(800,430,1.08,G4)+[400,480,1120,1200].map((x,i)=>candle(x,462+i%2*12,1.3)).join('')+agor(550,480)+agor(1050,480),
+ ondorghor:()=>wall()+[300,1300].map(x=>r(x-12,40,24,420,G4,4,K)).join('')+r(700,110,200,170,W,8,G4)+palm(800,270,.7,G2)+rep(3,i=>p(`M${750+i*50} 110v170`,'none',6,G4))+r(60,300,200,16,G4,4,K)+[90,150,210].map(x=>p(`M${x-24} 300Q${x-34} 262 ${x-12} 256H${x+12}Q${x+34} 262 ${x+24} 300Z`,G3,5,K)).join('')+p('M1390 60V150M1350 200L1390 150L1430 200','none',5,G4)+p('M1346 198Q1390 256 1434 198Z',G3,5,K)
+  +floor(440,G3)+r(980,372,300,30,G2,6,G4)+p('M1000 402V460M1260 402V460','none',14,G4)+r(1000,346,90,28,W,5,G4,12)+p('M260 490H1160L1240 620H180Z',G1,6,G4)+rep(11,i=>p(`M${300+i*84} 498l${-34+i*7} 112`,'none',4,G3)),
+ taherbari:()=>r(0,0,1600,740,G1,0)+cloud(2,70,G2)+p('M0 290Q500 268 900 288T1600 276V440H0Z',G2,0)+[70,1000].map(x=>palm(x,300,1,G3)).join('')+hut(330,436,1.34)+hut(1340,430,1)+tree(850,420,.8,G3,G4)+floor(424,W)+p('M1080 424V396H1240V424M1100 396V360M1220 396V360','none',10,G4)+rep(4,i=>p(`M${1090+i*8} ${414-i*8}h${150-i*16}`,'none',7,G3))+p('M560 470Q600 440 640 470Z',G3,5,G4)+rep(12,i=>p(`M${rnd(i,21)*1600} ${470+rnd(i,22)*230}l34 12l20 -10l26 16`,'none',4,G3)),
+ taherghor:()=>r(0,0,1600,740,'url(#matn)',0)+p('M0 0H1600V44Q800 92 0 44Z',G4,6,K)+[300,1300].map(x=>r(x-12,40,24,420,K,4,G4)).join('')+r(110,130,130,320,'#8a8a8a',7,K)+rep(9,i=>p(`M${120+rnd(i,2)*110} ${(rnd(i,3)*280+k.T*70)%290+145}l-6 26`,'none',4,W))+floor(446,G5)+r(620,356,820,30,G3,6,K)+rep(9,i=>p(`M${660+i*90} 358v26`,'none',5,G4))+[660,1030,1400].map(x=>p(`M${x} 386V520`,'none',18,G4)).join('')+p('M60 540H240',"none",6,G4)+g('translate(480,470)',p('M-44 -14Q-56 34 0 38Q56 34 44 -14Q30 -30 24 -34H-24Q-30 -30 -44 -14Z',G3,5)),
+ jhorbari:()=>r(0,0,1600,740,G4,0)+rep(9,i=>e(i*200+(k.T%2)*12,26+(i%3)*24,190,84,i%2?G5:'#3c3c3c',0))+(k.T%4===1?p('M300 40L250 150L296 146L236 270','none',11,W):'')+p('M0 330Q400 310 800 326T1600 316V440H0Z',G5,0)+g(`translate(760,436) rotate(${15+k.sw*6})`,palm(0,0,2.5,G5))+g(`rotate(${k.sw*.6} 330 430)`,hut(330,436,1.3,1))+hut(1390,430,.96,1)+floor(424,'#7c7c7c')+[[640,470,150],[1130,500,190]].map(([x,y,w])=>e(x,y,w,20,G2,4,G5)).join('')
+  +rep(70,i=>{const y=(rnd(i,6)*740+k.T*185)%740,x=rnd(i,5)*1800-y*.3;return p(`M${x} ${y}l-14 44`,'none',4,G1)}),
+ nodipar:()=>r(0,0,1600,740,G3,0)+r(0,130,1600,150,G2,0)+c(1190,262,60,W,0)+p('M0 284Q500 268 1000 280T1600 274V300H0Z',G4,0)+r(0,296,1600,300,G4,0)+rep(34,i=>p(`M${((rnd(i,3)*1700+k.T*42)%1700)-50} ${308+rnd(i,8)*250}h${40+rnd(i,2)*90}`,'none',4,i%3?G3:G2))+rep(5,i=>p(`M${1140+rnd(i)*60+((k.T+i)%3)*8} ${312+i*18}h${60+rnd(i,4)*40}`,'none',5,W))+g('translate(420,372) scale(.5)',boat(0,0,420,G5))
+  +p('M0 440Q200 420 420 470T900 520T1600 500V740H0Z',G5,6,K)+palm(130,450,1.5,K)+rep(12,i=>p(`M${40+i*130} ${540+rnd(i,5)*90}q6 -34 -4 -50m10 50q2 -24 14 -38`,'none',5,G4))
+});
+Object.assign(MOVE,{jhorbari:4,nodipar:8});
 Object.assign(MOVE,{salucover:4,morardesh:4,relrat:6,jhorkhet:4,khorakhet:6});
 
 /* ---------- things on the picture card ---------- */
 Object.assign(PROP,{
+ katha:()=>p('M-112 -50Q-60 -76 0 -54T110 -60L116 62Q50 84 0 64T-116 72Z',W,7)+rep(4,i=>p(`M${-94} ${-28+i*24}Q-40 ${-44+i*24} 0 ${-30+i*24}T96 ${-34+i*24}`,'none',4,G4).replace('stroke-width="4"','stroke-width="4" stroke-dasharray="12 11"'))+rep(5,i=>g(`translate(0,8) rotate(${i*72})`,e(0,-18,8,15,G3,4)))+p('M64 -96L104 -10','none',5)+p('M64 -96Q20 -110 10 -70','none',3,G4),
+ chela:()=>g('rotate(-32)',p('M-122 -16L96 -34L124 -6L104 30L-116 22Z',G3,7)+p('M-100 -2L84 -12M-96 12L50 10','none',4,G4)+p('M96 -34L104 30','none',5)),
+ sinni:()=>e(0,46,118,34,G2,6)+p('M-84 40Q-60 -34 0 -38Q60 -34 84 40Q0 62 -84 40Z',W,6)+rep(14,i=>c(-50+rnd(i,3)*100,-8+rnd(i,4)*42,4,G3,0))+[-64,-32,0,32,64].map(x=>c(x,-82,14,G2,5)+c(x,-82,6,'none',3,G4)).join(''),
+ chira:()=>e(0,48,118,36,G3,6)+p('M-90 40Q-60 -20 0 -24Q60 -20 90 40Q0 64 -90 40Z',W,6)+rep(26,i=>e(-62+rnd(i,3)*124,4+rnd(i,4)*38,7,4,G2,2,G4))+p('M34 -30Q30 -70 66 -72Q100 -68 92 -26Q64 -10 34 -30Z',G4,6),
+ murgi:()=>p('M-86 -10Q-120 -70 -84 -84Q-70 -40 -30 -34Q20 -40 34 -74Q66 -96 78 -58Q80 60 0 62Q-70 60 -86 -10Z',G2,7)+p('M36 -78Q28 -104 46 -98Q52 -116 62 -98Q80 -106 74 -78',G4,5)+c(58,-62,5,K,0)+p('M78 -58l26 10l-24 10Z',W,5)+p('M72 -38q10 18 -4 26',G4,5)+p('M-40 0Q0 40 34 0','none',5,G4)+p(`M-14 62V${94+k.sw*2}l-16 8m16 -8l16 8M20 60V${94-k.sw*2}l-16 8m16 -8l16 8`,'none',6),
  bodna:()=>p('M-60 0Q-64 78 0 80Q64 78 60 0Q40 -36 20 -40H-20Q-40 -36 -60 0Z',G3,7)+p('M-26 -40V-70H26V-40M-38 -72H38','none',8)+p('M56 26Q96 20 92 -46L110 -54','none',14)+p('M-34 6Q-36 40 -18 58','none',7,W),
  tabij:()=>p('M-110 -84Q0 60 110 -84','none',7)+[[-64,-22],[-24,6],[24,6],[64,-22]].map(([x,y],i)=>g(`translate(${x},${y}) rotate(${(x)/-5})`,r(-13,0,26,56,i%2?W:G3,6,K,8)+p('M-13 16H13M-13 40H13','none',4))).join(''),
  ketab:()=>g('rotate(-5)',r(-100,36,200,40,G4,6)+r(-88,-8,180,40,G2,6)+p('M-78 -12Q-40 -40 0 -16Q40 -40 88 -12V-76Q40 -100 0 -78Q-40 -100 -78 -76Z',W,6)+p('M0 -78V-16','none',5)+rep(3,i=>p(`M-62 ${-72+i*16}q22 -8 44 4M16 ${-66+i*16}q24 -12 52 -4`,'none',4,G4))+[[-40,56],[20,60],[60,10],[-50,12]].map(([x,y])=>c(x,y,6,K,0)).join('')),
