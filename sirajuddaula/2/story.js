@@ -1,5 +1,5 @@
 /* দ্বিতীয় অঙ্ক, retold. See ../settings.js. */
-Object.assign(STORY, {title: 'সিরাজউদ্দৌলা: অঙ্ক ২', key: 'sirajuddaula-2', cover: 'asor', next: '../3/',
+Object.assign(STORY, {title: 'সিরাজউদ্দৌলা: অঙ্ক ২', key: 'sirajuddaula-2', cover: 'asorcover', next: '../3/',
 sfx: {dorbar:'band', nalish:'thud', lobon:'thud', opoman:'thud', shopoth:'ting', montrona:'night', mulo:'night', mohorghor:'night', shopno:'night', nachghor:'band', oviman:'night', shawari:'night', cliveashe:'night', dolil:'rip', shoi:'rip', tolwar:'crash', '*nababchithi':'rip', '*mohor':'ting', '*taka':'ting', '*quran':'ting', '*tamatulsi':'ting', '*dolil':'rip', '*aagun':'fire'},
 script: `
 # dorbar | dorbar | দ্বিতীয় অঙ্ক, দৃশ্য ১: নবাবের দরবার | ২৪

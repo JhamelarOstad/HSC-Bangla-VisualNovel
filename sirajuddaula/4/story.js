@@ -1,5 +1,5 @@
 /* চতুর্থ অঙ্ক, retold. See ../settings.js. */
-Object.assign(STORY, {title: 'সিরাজউদ্দৌলা: অঙ্ক ৪', key: 'sirajuddaula-4', cover: 'koyed',
+Object.assign(STORY, {title: 'সিরাজউদ্দৌলা: অঙ্ক ৪', key: 'sirajuddaula-4', cover: 'koyedcover',
 sfx: {notundorbar:'band', haatol:'thud', haatdhora:'band', amartaka:'crash', inam:'band', bondi:'thud', shashon:'thud', raat:'night', khuni:'night', koyed:'night', dondo:'thud', shesh:'crash', porikotha:'night', '*taka':'ting', '*nababchithi':'rip', '*moshnod':'ting'},
 script: `
 # notundorbar | dorbar | চতুর্থ অঙ্ক, দৃশ্য ১: নতুন নবাবের দরবার | ৫০
